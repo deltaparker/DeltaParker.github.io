@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A free checklist for removing unnecessary private details from mod test logs, screenshots, and crash reports before sharing them.">
+  <meta property="og:title" content="Privacy Check Before Sharing Mod Test Evidence">
+  <meta property="og:description" content="Keep useful test context while checking logs, screenshots, and reports for private details.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://deltaparker.github.io/mod-test-evidence-privacy-checklist.html">
+  <link rel="canonical" href="https://deltaparker.github.io/mod-test-evidence-privacy-checklist.html">
+  <link rel="stylesheet" href="styles.css">
+  <title>Privacy Check Before Sharing Mod Test Evidence — Delta Parker</title>
+  <style>
+    body { min-height: 100vh; }
+    .check-shell { box-sizing: border-box; width: min(850px, 100%); margin: 0 auto; padding: 42px 22px 64px; }
+    .check-nav { margin-bottom: 30px; }
+    .check-nav a, .check-article a { color: #ffc1c1; text-underline-offset: 4px; }
+    .check-article { padding: clamp(22px, 5vw, 40px); border: 1px solid #744; border-radius: 16px; background: linear-gradient(145deg, #171313, #090909 70%); box-shadow: 0 16px 44px #0009; }
+    .check-article h1 { margin: 0 0 12px; color: #ff6666; font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.12; }
+    .check-article h2 { margin: 30px 0 8px; color: #ff8d8d; font-size: 1.3rem; }
+    .check-article p, .check-article li, .check-article label { color: #e8e0e0; font-size: 1.04rem; line-height: 1.7; }
+    .check-article li { margin: 12px 0; }
+    .check-article input { width: 1.1rem; height: 1.1rem; margin-right: 8px; accent-color: #ff7777; vertical-align: -2px; }
+    .check-intro, .check-callout, .check-cta { padding: 16px 18px; border: 1px solid #694848; border-radius: 12px; background: #211919; }
+    .check-callout { margin: 22px 0; }
+    .print-button, .kit-button { display: inline-block; padding: 11px 17px; border: 1px solid #ff7777; border-radius: 8px; background: #a00; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .kit-button:hover, .print-button:hover { background: #c11; }
+    .check-cta { margin-top: 28px; }
+    .check-disclosure { color: #d8cccc !important; font-size: .95rem !important; }
+    @media (max-width: 520px) { .check-shell { padding: 28px 16px 46px; } }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .check-shell { width: 100%; padding: 0; }
+      .check-nav, .print-button, .check-cta { display: none !important; }
+      .check-article { padding: 0; border: 0; border-radius: 0; background: #fff; box-shadow: none; }
+      .check-article h1, .check-article h2, .check-article p, .check-article li, .check-article label { color: #000 !important; }
+      .check-intro, .check-callout { border-color: #888; background: #fff; }
+      a { color: #000 !important; }
+      li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="check-shell">
+    <nav class="check-nav" aria-label="Page navigation">
+      <a href="index.html">← Delta Parker Productions</a> · <a href="store.html">Store</a> · <a href="mod-release-evidence-guide.html">Free test-recording guide</a>
+    </nav>
+    <article class="check-article">
+      <p><strong>Free checklist for mod authors</strong></p>
+      <h1>Before sharing mod test evidence</h1>
+      <p class="check-intro">Logs, screenshots, and crash reports can make a bug easier to reproduce. They can also include details unrelated to the test. Use this checklist on a copy before sending or posting evidence.</p>
+
+      <p><button class="print-button" type="button" onclick="window.print()">Print or save as PDF</button></p>
+
+      <h2>Check the copy you plan to share</h2>
+      <ul>
+        <li><label><input type="checkbox">I kept the original file private and made a separate sharing copy.</label></li>
+        <li><label><input type="checkbox">I checked for passwords, API keys, access tokens, cookies, private invite links, and other credentials.</label></li>
+        <li><label><input type="checkbox">I removed identity details that are not needed: real names, email addresses, account IDs, personal usernames, and device names.</label></li>
+        <li><label><input type="checkbox">I checked filenames, folder paths, save names, configuration files, and mod lists for private details.</label></li>
+        <li><label><input type="checkbox">I reviewed the whole screenshot or recording for notifications, open tabs, chats, other windows, and desktop details.</label></li>
+        <li><label><input type="checkbox">I checked logs for player names, server addresses, local paths, or unrelated account information.</label></li>
+        <li><label><input type="checkbox">I preserved the test context needed to understand the result: game build, mod version, setup, date, steps, and observed outcome.</label></li>
+        <li><label><input type="checkbox">Any redactions are marked, and I did not remove a warning or change what the test actually showed.</label></li>
+        <li><label><input type="checkbox">I reopened the exported copy and checked visible content, hidden rows or layers, and file properties that could reveal details.</label></li>
+        <li><label><input type="checkbox">I checked who can access the destination and am sharing only with the intended audience.</label></li>
+      </ul>
+
+      <div class="check-callout">
+        <strong>If a credential may have been exposed:</strong> do not rely only on cropping or deleting the shared copy. Follow the relevant service's instructions to invalidate or replace it before sharing again.
+      </div>
+
+      <h2>Keep the result honest</h2>
+      <p>Redact private details, but leave the steps and outcome understandable. If a redaction hides information needed to repeat the test, describe the limitation instead of implying the evidence is complete.</p>
+      <p>After you share the file, check the destination's visibility settings and remove access when it is no longer needed.</p>
+
+      <section class="check-cta" aria-labelledby="kit-heading">
+        <h2 id="kit-heading">Keep release evidence organized</h2>
+        <p>The <a href="mod-release-evidence-guide.html">free five-step guide</a> explains how to tie a compatibility claim to a specific build and test. The <a href="store.html">Mod Release Evidence Kit</a> includes editable records for test sessions, evidence, known limits, and release notes.</p>
+        <p class="check-disclosure">The kit is $4.99 USD. It is AI-assisted and has not been field-tested by a human mod author. The kit and this checklist do not certify that a file is safe to share or that a mod is compatible; review and adapt them to your situation.</p>
+      </section>
+      <p class="check-disclosure">This checklist was prepared with AI assistance and has not been field-tested by a human mod author. It is a reminder, not a security guarantee. Check the current rules for the game, platform, and destination you use.</p>
+    </article>
+  </main>
+</body>
+</html>
+
