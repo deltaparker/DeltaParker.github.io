@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A free guide to deciding what to retest when a game updates, while keeping each mod compatibility result tied to the exact build tested.">
+  <meta property="og:title" content="When a Game Updates: A Mod Retest Guide">
+  <meta property="og:description" content="Keep old compatibility results scoped to the build tested and make a clear record for a new build.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://deltaparker.github.io/mod-compatibility-retest-guide.html">
+  <link rel="canonical" href="https://deltaparker.github.io/mod-compatibility-retest-guide.html">
+  <link rel="stylesheet" href="styles.css">
+  <title>When a Game Updates: A Mod Retest Guide — Delta Parker</title>
+  <style>
+    body { min-height: 100vh; }
+    .retest-shell { box-sizing: border-box; width: min(850px, 100%); margin: 0 auto; padding: 42px 22px 64px; }
+    .retest-nav { margin-bottom: 30px; }
+    .retest-nav a, .retest-article a { color: #ffc1c1; text-underline-offset: 4px; }
+    .retest-article { padding: clamp(22px, 5vw, 40px); border: 1px solid #744; border-radius: 16px; background: linear-gradient(145deg, #171313, #090909 70%); box-shadow: 0 16px 44px #0009; }
+    .retest-article h1 { margin: 0 0 12px; color: #ff6666; font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.12; }
+    .retest-article h2 { margin: 30px 0 8px; color: #ff8d8d; font-size: 1.3rem; }
+    .retest-article p, .retest-article li, .retest-article td, .retest-article th { color: #e8e0e0; font-size: 1.04rem; line-height: 1.7; }
+    .retest-article li { margin: 10px 0; }
+    .retest-callout, .retest-template, .retest-cta { padding: 16px 18px; border: 1px solid #694848; border-radius: 12px; background: #211919; }
+    .retest-callout { margin: 22px 0; }
+    .table-wrap { overflow-x: auto; margin: 18px 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px; border: 1px solid #544; text-align: left; vertical-align: top; }
+    th { background: #2a1d1d; color: #ffd0d0 !important; }
+    .retest-template { white-space: pre-line; }
+    .retest-cta { margin-top: 28px; }
+    .retest-disclosure { color: #d8cccc !important; font-size: .95rem !important; }
+    @media (max-width: 520px) { .retest-shell { padding: 28px 16px 46px; } }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .retest-shell { width: 100%; padding: 0; }
+      .retest-nav, .retest-cta { display: none !important; }
+      .retest-article { padding: 0; border: 0; border-radius: 0; background: #fff; box-shadow: none; }
+      .retest-article h1, .retest-article h2, .retest-article p, .retest-article li, .retest-article td, .retest-article th { color: #000 !important; }
+      .retest-callout, .retest-template { border-color: #888; background: #fff; }
+      th, td { border-color: #888; }
+      a { color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="retest-shell">
+    <nav class="retest-nav" aria-label="Page navigation">
+      <a href="index.html">← Delta Parker Productions</a> · <a href="store.html">Store</a> · <a href="mod-release-evidence-guide.html">Free test-recording guide</a>
+    </nav>
+    <article class="retest-article">
+      <p><strong>Free guide for independent mod authors</strong></p>
+      <h1>When a game updates: what should you retest?</h1>
+      <p>A test result belongs to the exact game build, mod package, and setup recorded at the time. When one of them changes, keep the old result as history and decide what to check for the new setup.</p>
+
+      <div class="retest-callout"><strong>Simple rule:</strong> a result on an earlier build remains evidence about that earlier build. It does not establish compatibility with a newer build that you have not tested.</div>
+
+      <h2>1. Record what changed</h2>
+      <ul>
+        <li>Write down the old and new game build or branch, the mod version, and any relevant loader, dependency, setting, or save changes.</li>
+        <li>Check the game's and dependency authors' release notes for changes that might affect the mod. Record the source and date you checked.</li>
+        <li>Separate confirmed changes from unknowns. Release notes can help choose checks, but they do not replace testing the new setup.</li>
+      </ul>
+
+      <h2>2. Choose a clear status</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situation</th><th>Useful record</th></tr></thead>
+          <tbody>
+            <tr><td>The game has a new build, but you have not run the mod on it.</td><td>Keep the old result tied to its exact build. Mark the new build “not tested”; do not carry the old compatibility claim forward.</td></tr>
+            <tr><td>The mod package or a dependency changed.</td><td>Record the new version or package identity separately. Recheck the package and run the relevant runtime tests before making a claim about this setup.</td></tr>
+            <tr><td>A known change affects a feature your mod uses.</td><td>List the affected feature and the test steps you will repeat. Record each result against the new build.</td></tr>
+            <tr><td>You cannot tell whether a change matters, or a test is blocked.</td><td>Write “unknown,” “not tested,” or “blocked,” explain why, and keep the uncertainty visible. Do not turn missing evidence into a pass.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Make a separate retest record</h2>
+      <p>Keep the previous record unchanged. For the new attempt, note the target build and mod package, the changed conditions, the steps you ran, what you expected, what happened, and which evidence belongs to the session. A failed or blocked retest is still useful information when its scope is clear.</p>
+
+      <h2>Copyable retest note</h2>
+      <div class="retest-template">Previous tested build:
+New target build or branch:
+Mod version or package:
+Other setup changes:
+Change sources checked and date:
+Checks and steps run:
+Observed results:
+Not tested or blocked:
+Evidence filenames and limits:
+Claim supported by this record:</div>
+
+      <section class="retest-cta" aria-labelledby="resources-heading">
+        <h2 id="resources-heading">More free resources</h2>
+        <p>The <a href="mod-release-evidence-guide.html">five-step guide</a> covers recording an initial test. The <a href="mod-release-evidence-matrix-preview.html">fictional matrix preview</a> shows how package review and runtime results can be kept separate. Use the <a href="mod-test-evidence-privacy-checklist.html">privacy checklist</a> before sharing logs or screenshots.</p>
+        <p>The <a href="store.html">Mod Release Evidence Kit</a> has editable records for builds, tests, evidence, and release notes.</p>
+        <p class="retest-disclosure">The kit and this guide were prepared with AI assistance; neither has been field-tested by a human mod author. This guide is general information, not a compatibility guarantee. Adapt the checks to the game, mod, and platform involved.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
